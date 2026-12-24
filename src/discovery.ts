@@ -20,13 +20,8 @@ export function parseDirectory(html: string): Mirror[] {
           const origin = httpsOrigin(href);
           const hostname = new URL(origin).hostname;
           if (hostname.startsWith("software.")) return;
-          const family = ["annas", "libgen", "zlibrary"].includes(group)
-            ? group
-            : hostname.includes("memoryoftheworld")
-              ? "memory"
-              : hostname.includes("liber3")
-                ? "liber3"
-                : null;
+          let family = group.includes("annas") ? "annas" : group.includes("libgen") ? "libgen" : group.includes("zlibrary") ? "zlibrary" :                  
+               hostname.includes("memoryoftheworld") ? "memory" : hostname.includes("liber3") ? "liber3" : null; 
           if (!family) return;
           const mirror = Schema.decodeUnknownSync(MirrorSchema)({
             family,
